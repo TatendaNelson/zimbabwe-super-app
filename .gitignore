@@ -33,3 +33,6 @@ test-results/
 
 # WorkBuddy internal session data
 .workbuddy-ai/
+
+# Generated single-origin publish bundle (rebuild from apps/api/dist + apps/web/dist)
+publish/

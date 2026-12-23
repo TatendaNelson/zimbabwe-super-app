@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
-import pg from 'pg';
+import type pg from 'pg';
 import type { AppConfig } from '../config.js';
 
 export interface QueryResult<T = any> {
@@ -84,7 +84,10 @@ function wrapPgPool(pool: pg.Pool): Db {
 
 export async function createDb(config: AppConfig): Promise<Db> {
   if (config.databaseUrl) {
-    const pool = new pg.Pool({
+    // Load the PostgreSQL driver only when a real DATABASE_URL is configured,
+    // so embedded-PGlite deployments do not require the `pg` package at runtime.
+    const { default: pgDriver } = await import('pg');
+    const pool = new pgDriver.Pool({
       connectionString: config.databaseUrl,
       max: Number(process.env.DATABASE_POOL_MAX || 20),
       ssl: process.env.DATABASE_SSL === 'false' ? undefined : process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
