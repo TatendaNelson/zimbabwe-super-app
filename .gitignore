@@ -36,3 +36,7 @@ test-results/
 
 # Generated single-origin publish bundle (rebuild from apps/api/dist + apps/web/dist)
 publish/
+
+# WorkBuddy publish records
+.wbapp_*.genie
+.workbuddy/
