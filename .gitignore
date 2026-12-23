@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Builds
+apps/web/dist/
+apps/api/dist/
+dist/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local data (PGlite, uploads, screenshots, debug artifacts)
+data/
+*.db
+*.sqlite
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Coverage & test artifacts
+coverage/
+playwright-report/
+test-results/
+
+# WorkBuddy internal session data
+.workbuddy-ai/

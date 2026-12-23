@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-label="Local services">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D5B7A"/><stop offset="1" stop-color="#173A50"/></linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <circle cx="1040" cy="170" r="220" fill="#F4B740" opacity="0.10"/>
+  <circle cx="220" cy="690" r="180" fill="#E2542C" opacity="0.14"/>
+  <g transform="translate(450 190)">
+    <rect x="60" y="110" width="330" height="380" rx="34" fill="#FBF6EE"/>
+    <rect x="60" y="110" width="330" height="90" rx="34" fill="#F4B740"/>
+    <circle cx="225" cy="155" r="24" fill="#0E3B2E"/>
+    <path d="M120 260h210M120 320h210M120 380h150" stroke="#0E3B2E" stroke-width="16" stroke-linecap="round" opacity="0.55"/>
+    <circle cx="340" cy="440" r="46" fill="#E2542C"/>
+    <path d="M318 440l15 15 30-32" fill="none" stroke="#FBF6EE" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(830 310)">
+    <circle cx="100" cy="100" r="70" fill="#E2542C"/>
+    <path d="M100 55c-26 0-48 22-48 48 0 34 48 70 48 70s48-36 48-70c0-26-22-48-48-48z" fill="#FBF6EE"/>
+    <circle cx="100" cy="103" r="15" fill="#E2542C"/>
+  </g>
+  <text x="80" y="120" font-family="Georgia,serif" font-size="46" font-weight="700" fill="#FBF6EE">More Services</text>
+  <text x="80" y="172" font-family="Arial,sans-serif" font-size="24" letter-spacing="4" fill="#F4B740">LAUNDRY • FLOWERS • ERRANDS</text>
+</svg>

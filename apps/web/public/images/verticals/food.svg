@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-label="Food delivery">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2542C"/><stop offset="1" stop-color="#A8371A"/></linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <circle cx="1030" cy="170" r="220" fill="#F4B740" opacity="0.18"/>
+  <circle cx="210" cy="690" r="180" fill="#0E3B2E" opacity="0.16"/>
+  <g transform="translate(450 200)">
+    <circle cx="210" cy="210" r="180" fill="#FBF6EE"/>
+    <circle cx="210" cy="210" r="140" fill="#F4B740"/>
+    <path d="M120 250c30-70 150-70 180 0" fill="none" stroke="#0E3B2E" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="170" cy="180" r="22" fill="#E2542C"/>
+    <circle cx="235" cy="165" r="26" fill="#0E3B2E"/>
+    <path d="M275 275c-30 25-110 25-140 0" fill="none" stroke="#0E3B2E" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <text x="80" y="120" font-family="Georgia,serif" font-size="46" font-weight="700" fill="#FBF6EE">Food Delivery</text>
+  <text x="80" y="172" font-family="Arial,sans-serif" font-size="24" letter-spacing="4" fill="#FBF6EE" opacity="0.9">RESTAURANTS • TAKEAWAYS • CAFES</text>
+</svg>

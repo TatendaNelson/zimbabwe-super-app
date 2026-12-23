@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: zaieats
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-before-launch}
+      POSTGRES_DB: zaieats
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zaieats -d zaieats"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      HOST: 0.0.0.0
+      APP_URL: ${APP_URL:-http://localhost:3001}
+      API_PUBLIC_URL: ${API_PUBLIC_URL:-http://localhost:3001}
+      DATABASE_URL: postgres://zaieats:${POSTGRES_PASSWORD:-change-me-before-launch}@postgres:5432/zaieats
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set (32+ chars)}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?ENCRYPTION_KEY must be set (32+ chars)}
+      SEED_DEMO: "false"
+      DEV_ECHO_OTP: "false"
+      PAYNOW_INTEGRATION_ID: ${PAYNOW_INTEGRATION_ID:-}
+      PAYNOW_INTEGRATION_KEY: ${PAYNOW_INTEGRATION_KEY:-}
+    volumes:
+      - uploads:/app/data/uploads
+
+volumes:
+  pgdata:
+  redisdata:
+  uploads:

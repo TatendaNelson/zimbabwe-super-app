@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-100 font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-forest-900;
+    font-variation-settings: 'SOFT' 30, 'WONK' 0;
+  }
+
+  ::selection {
+    background: #F4B740;
+    color: #0E3B2E;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E2542C;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-3xl border border-forest-900/[0.07] bg-white shadow-soft;
+  }
+
+  .card-flat {
+    @apply rounded-2xl border border-forest-900/[0.08] bg-white;
+  }
+
+  .input-base {
+    @apply w-full rounded-2xl border border-forest-900/15 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-ink-mute/70 shadow-sm transition focus:border-forest-700 focus:outline-none focus:ring-4 focus:ring-forest-700/10 disabled:cursor-not-allowed disabled:bg-cream-200/60 disabled:text-ink-mute;
+  }
+
+  .label-base {
+    @apply mb-1.5 block text-[13px] font-semibold text-forest-900;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-forest-900/10 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-forest-900 transition hover:border-forest-900/25 hover:bg-cream-100;
+  }
+
+  .chip-active {
+    @apply border-forest-800 bg-forest-800 text-cream-50 hover:border-forest-800 hover:bg-forest-900;
+  }
+
+  .link {
+    @apply font-semibold text-forest-700 underline decoration-forest-700/30 underline-offset-4 transition hover:text-clay-600 hover:decoration-clay-500;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.18em] text-clay-600;
+  }
+
+  .section-title {
+    @apply font-display text-2xl font-semibold text-forest-900 sm:text-3xl;
+  }
+
+  .glass {
+    background: rgba(251, 246, 238, 0.82);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pb-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-2xl bg-forest-900/[0.06];
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+
+  .grain {
+    background-image: radial-gradient(rgba(14, 59, 46, 0.07) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ---------- Leaflet overrides (brand-styled map) ---------- */
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  background: #E8E2D4;
+  z-index: 0;
+}
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(255, 253, 249, 0.8) !important;
+  color: #3D4A44 !important;
+}
+.leaflet-bar a {
+  color: #0E3B2E !important;
+}
+.zaieats-pin {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(14, 59, 46, 0.35);
+  border: 3px solid #FBF6EE;
+  font-size: 16px;
+  line-height: 1;
+  background: #0E3B2E;
+}
+.zaieats-pin--driver {
+  background: #E2542C;
+  position: relative;
+}
+.zaieats-pin--driver::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 999px;
+  border: 3px solid rgba(226, 84, 44, 0.55);
+  animation: pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+.zaieats-pin--home {
+  background: #F4B740;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

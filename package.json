@@ -1,0 +1,30 @@
+{
+  "name": "zaieats",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZaiEats — Zimbabwe's next-generation food delivery marketplace (Harare MVP)",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "start": "npm run start -w apps/api",
+    "seed": "npm run seed -w apps/api",
+    "reset": "npm run reset -w apps/api",
+    "test": "npm run test -w apps/api",
+    "test:e2e": "node scripts/e2e-smoke.mjs",
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright-core": "^1.57.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
